@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from pocketflow import Node, AsyncNode, AsyncFlow
+from pocketflow import Node, Flow, AsyncNode, AsyncFlow, AsyncBatchFlow, AsyncParallelBatchFlow
 
 class AsyncNumberNode(AsyncNode):
     """
@@ -107,6 +107,35 @@ class TestAsyncFlow(unittest.TestCase):
     """
     Test how AsyncFlow orchestrates multiple async nodes.
     """
+    def test_async_flow_requires_async_dispatch_even_with_sync_children(self):
+        class Record(Node):
+            def prep(self, shared):
+                shared.append(self.params.get("item", "single"))
+
+        for flow_type in (AsyncFlow, AsyncBatchFlow, AsyncParallelBatchFlow):
+            class Review(flow_type):
+                async def prep_async(self, shared):
+                    shared.append("prepare")
+                    return [{"item": "batch"}]
+
+                async def post_async(self, shared, prep_res, exec_res):
+                    shared.append("review")
+                    return "approved"
+
+            flow = Review(Record())
+            for entry in (flow, Flow(flow)):
+                with self.subTest(flow=flow_type.__name__, entry=type(entry).__name__):
+                    shared = []
+                    with self.assertRaisesRegex(RuntimeError, "run_async"):
+                        entry.run(shared)
+                    self.assertEqual(shared, [])
+
+            with self.subTest(flow=flow_type.__name__, entry="run_async"):
+                shared = []
+                self.assertEqual(asyncio.run(flow.run_async(shared)), "approved")
+                expected_item = "single" if flow_type is AsyncFlow else "batch"
+                self.assertEqual(shared, ["prepare", expected_item, "review"])
+
     def test_simple_async_flow(self):
         """
         Flow:
