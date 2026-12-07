@@ -13,7 +13,7 @@ nav_order: 5
 2. **exec_async()**: Typically used for async LLM calls.
 3. **post_async()**: For *awaiting user feedback*, *coordinating across multi-agents* or any additional async steps after `exec_async()`.
 
-**Note**: `AsyncNode` must be wrapped in `AsyncFlow`. `AsyncFlow` can also include regular (sync) nodes.
+**Note**: `AsyncNode` must be wrapped in `AsyncFlow`. `AsyncFlow` can also include regular (sync) nodes. Use `await flow.run_async(shared)` even when every child is synchronous, so the flow's own async preparation and routing hooks run.
 
 ### Example
 
