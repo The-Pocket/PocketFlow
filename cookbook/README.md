@@ -26,6 +26,7 @@
 | [Agentic RAG](https://github.com/The-Pocket/PocketFlow/tree/main/cookbook/pocketflow-agentic-rag) | ★☆☆ <br> *Beginner* | Agent-driven RAG that decides which documents to read |
 | [Self-Healing Mermaid](https://github.com/The-Pocket/PocketFlow/tree/main/cookbook/pocketflow-self-healing-mermaid) | ★☆☆ <br> *Beginner* | Generate Mermaid diagrams with automatic error recovery |
 | [Heartbeat](https://github.com/The-Pocket/PocketFlow/tree/main/cookbook/pocketflow-heartbeat) | ★☆☆ <br> *Beginner* | ClawBot-like always-on periodic monitoring with nested flows |
+| [Resume after approval](https://github.com/The-Pocket/PocketFlow/tree/main/cookbook/pocketflow-resume) | ★☆☆ <br> *Beginner* | Restart a flow and skip a job already approved by a human |
 | [Lead Generation](https://github.com/The-Pocket/PocketFlow/tree/main/cookbook/pocketflow-lead-generation) | ★★☆ <br> *Intermediate* | Sales pipeline: scrape, enrich, score, and personalize outreach emails |
 | [Newsletter](https://github.com/The-Pocket/PocketFlow/tree/main/cookbook/pocketflow-newsletter) | ★★☆ <br> *Intermediate* | AI newsletter curation: curate, filter, summarize, and format |
 | [Invoice Processing](https://github.com/The-Pocket/PocketFlow/tree/main/cookbook/pocketflow-invoice) | ★★☆ <br> *Intermediate* | Extract and validate invoice data from PDFs using vision |
